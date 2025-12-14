@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Bright Side of Night – Interactive Data Story</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Bai Jamjuree', sans-serif;
+    color: white;
+    background: black;
+    background-image: url("https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?auto=format&fit=crop&w=1950&q=80");
+    background-size: cover;
+    background-attachment: fixed;
+    filter: brightness(1.4) contrast(1.3);
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    max-width: 880px;
+    width: 100%;
+    margin: 60px 20px;
+    padding: 40px 30px;
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 18px;
+    box-shadow: 0 0 25px rgba(180, 120, 255, 0.25);
+    backdrop-filter: blur(4px);
+    text-align: center;
+}
+
+h1 {
+    font-weight: 700;
+    font-size: 2.8rem;
+}
+
+.subtitle p {
+    font-size: 1.15rem;
+    color: #deddf3;
+    line-height: 1.7;
+}
+
+.section {
+    background: rgba(12, 12, 24, 0.55);
+    padding: 28px;
+    border-radius: 16px;
+    margin: 70px auto;
+    box-shadow: 0px 0px 20px rgba(120, 70, 230, 0.35);
+}
+
+.embed-box {
+    width: 100%;
+    height: 480px;
+    border: none;
+    border-radius: 14px;
+}
+
+.caption {
+    font-size: 0.95rem;
+    color: #e6e6f2;
+    margin-top: 16px;
+    line-height: 1.6;
+}
+
+/* ---------- IMAGE COMPARISON ---------- */
+
+.image-compare {
+    position: relative;
+    width: 100%;
+    max-width: 760px;
+    height: 420px;
+    margin: 25px auto;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 0 25px rgba(255, 220, 150, 0.35);
+}
+
+.image-compare img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.image-overlay {
+    position: absolute;
+    inset: 0;
+    width: 50%;
+    overflow: hidden;
+}
+
+.compare-slider {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    z-index: 10;
+}
+
+.divider {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 2px;
+    background: rgba(255,255,255,0.9);
+    left: 50%;
+    z-index: 6;
+    pointer-events: none;
+}
+
+.year-label {
+    position: absolute;
+    top: 14px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    background: rgba(0,0,0,0.55);
+    border-radius: 12px;
+    z-index: 7;
+}
+
+.year-left { left: 14px; }
+.year-right { right: 14px; }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🌙 The Bright Side of Night</h1>
+
+<div class="subtitle">
+    <p>
+        Artificial light has reshaped human life.  
+        It has extended our days, intensified our cities, and allowed society to remain active long after sunset.
+    </p>
+    <p>
+        This interactive data story explores how increasing light, digital screens, and constant connectivity
+        have transformed the night — and how these changes are reflected in sleep, daily rhythms,
+        and overall well-being across the world.
+    </p>
+    <p><strong>Scroll down and interact with the data.</strong></p>
+</div>
+
+<!-- 🌍 GLOBAL -->
+<div class="section">
+    <h2>Night-Time Light Expansion (2012 → 2016)</h2>
+
+    <div class="image-compare">
+        <img src="2016_lights.png" alt="2016 night lights">
+
+        <div class="image-overlay" id="overlay-global">
+            <img src="2012_lights.png" alt="2012 night lights">
+        </div>
+
+        <div class="divider" id="divider-global"></div>
+
+        <div class="year-label year-left">2012</div>
+        <div class="year-label year-right">2016</div>
+
+        <input type="range" min="0" max="100" value="50"
+            class="compare-slider"
+            oninput="
+                overlayGlobal.style.width = this.value + '%';
+                dividerGlobal.style.left = this.value + '%';
+            ">
+    </div>
+
+    <div class="caption">
+        As the slider moves from left to right, earlier night-time light patterns are
+        gradually replaced by newer ones.  
+        What emerges is a world where darkness retreats and illumination spreads —
+        across cities, coastlines, and once-quiet regions.
+    </div>
+</div>
+
+<!-- 🇮🇳 INDIA (UNCHANGED) -->
+<div class="section">
+    <h2>When a Nation Lights Up: India at Night</h2>
+
+    <div class="image-compare">
+        <img src="2023_india.png" alt="India night lights 2023">
+
+        <div class="image-overlay" id="overlay-india">
+            <img src="2012_india.png" alt="India night lights 2012">
+        </div>
+
+        <div class="divider" id="divider-india"></div>
+
+        <input type="range" min="0" max="100" value="50"
+            class="compare-slider"
+            oninput="
+                overlayIndia.style.width = this.value + '%';
+                dividerIndia.style.left = this.value + '%';
+            ">
+    </div>
+
+    <div class="caption">
+        Focusing on India reveals how rapidly night-time illumination can transform
+        a single country.  
+        Expanding urban centers, glowing transport corridors, and growing regional
+        hubs tell a story of development — but also of rising energy use and
+        diminishing darkness.
+    </div>
+</div>
+
+<div class="section">
+    <h2>Global Screen Times</h2>
+    <iframe class="embed-box" src="screen_map.html"></iframe>
+    <div class="caption">
+        This map shows the average daily time spent on digital devices across countries.  
+        By hovering over individual nations, you can explore more detailed metrics such as
+        internet usage and social media activity — revealing how deeply screens are embedded
+        in everyday life around the world.
+    </div>
+</div>
+
+<div class="section">
+    <h2>The Global Sleep Map</h2>
+    <iframe class="embed-box" src="sleep_map.html"></iframe>
+    <div class="caption">
+        Average sleep duration varies significantly across regions.  
+        Hovering over countries reveals how cultural habits, work rhythms,
+        and lifestyle patterns influence how long people actually rest each night.
+    </div>
+</div>
+
+<div class="section">
+    <h2>Screen Time vs Sleep Time</h2>
+    <iframe class="embed-box" src="screen_vs_sleep.html"></iframe>
+    <div class="caption">
+        Each point represents a country positioned by its average screen use and sleep duration.  
+        Together, they suggest a broader relationship between digital exposure and reduced rest —
+        highlighting how connected societies often operate closer to biological limits.
+    </div>
+</div>
+
+<div class="section">
+    <h2>Who is the Best Sleeper?</h2>
+    <iframe class="embed-box" src="sleep_bubble.html"></iframe>
+    <div class="caption">
+        This comparison highlights countries at both extremes of sleep duration.  
+        While some societies preserve longer rest hours, others sacrifice sleep in favor
+        of productivity, connectivity, or late-night activity. It is also a researched fact that these 
+        sleep amounts often correlate with mental health problems. The more you sleep, the more anxiety, 
+        depression and other problems can occur in these countries.
+    </div>
+</div>
+
+<div class="section">
+    <h2>So what does this all mean?</h2>
+    <p>
+        We have redesigned the night.  
+        Artificial light enables safety, productivity, and connection —
+        but it also erodes darkness, compresses sleep, and fragments attention.
+    </p>
+    <p>
+        As cities glow brighter and screens follow us into bed, the natural boundary
+        between day and night fades. The result is a society that rarely rests,
+        even when rest is most needed.
+    </p>
+    <p>
+        This is not only a technological transformation.  
+        It is a cultural one — toward constant availability, permanent visibility,
+        and uninterrupted activity.
+    </p>
+    <p>
+        <strong>
+        In a world that never truly turns off,  
+        how do we protect the night — and ourselves?
+        </strong>
+    </p>
+</div>
+
+</div>
+
+<script>
+const overlayGlobal = document.getElementById("overlay-global");
+const dividerGlobal = document.getElementById("divider-global");
+const overlayIndia = document.getElementById("overlay-india");
+const dividerIndia = document.getElementById("divider-india");
+</script>
+
+</body>
+</html>
